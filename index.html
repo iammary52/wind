@@ -1102,7 +1102,8 @@ function hud(){
 
 // Follow camera, day cycle and environment
 // Cut away only intervening scenery in the camera corridor.
-const eyeRange={value:6.55};
+const followDistance=9.4,bowDistance=4.85;
+const eyeRange={value:followDistance};
 function cameraFade(material){
  material.onBeforeCompile=shader=>{
  shader.uniforms.eyeRange=eyeRange;
@@ -1118,13 +1119,13 @@ function cameraFade(material){
  }
 }
 cameraFade(faceted);for(let {o} of rockCells)cameraFade(o.material);for(let o of flags)cameraFade(o.material);
-let followY=p.y,camDist=6.55,scope=0;
+let followY=p.y,camDist=followDistance,scope=0;
 function cameraUpdate(){
- let back=V(-sin(yaw),0,cos(yaw)),dist=6.55*zoom*(act==='bow'?.74:1);
+ let back=V(-sin(yaw),0,cos(yaw)),dist=(act==='bow'?bowDistance:followDistance)*zoom;
  let aimH=p.y+(grounded?0:-min(1.27,(p.y-floorY(p.x,p.z))*.51));
  followY=abs(followY-aimH)>6?aimH:mix(followY,aimH,1-Math.exp(-dt*14));
  scope=mix(scope,act==='bow'?1:0,1-Math.exp(-dt*12));
- let pivot=V(p.x+cos(yaw)*scope*1.09,followY+1.96-.23*scope,p.z+sin(yaw)*scope*1.09);
+ let pivot=V(p.x+cos(yaw)*scope*1.09,followY+mix(2.42,1.73,scope),p.z+sin(yaw)*scope*1.09);
  for(let ob of solid){
  let x=ob.x-p.x,z=ob.z-p.z,d=back.x*x+back.z*z;
  if(d<.7||d>dist+ob.r)continue;
@@ -1132,7 +1133,7 @@ function cameraUpdate(){
  if(across<ob.r+.31)dist=min(dist,max(4.95,d-ob.r-.43))
  }
  camDist=mix(camDist,dist,1-Math.exp(-dt*(dist<camDist?19:5)));
- let th=pitch+.009;
+ let th=pitch+.009+.04*(1-scope);
  camera.position.copy(pivot).addScaledVector(back,camDist*cos(th));
  camera.position.y+=sin(th)*camDist;
  camera.position.y=max(camera.position.y,floorY(camera.position.x,camera.position.z)+.62);
