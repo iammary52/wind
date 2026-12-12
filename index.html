@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#183339"><title>바람의 유산 · Windborne</title>
 <style>
 *{box-sizing:border-box}html,body{background:#74c9dc;overflow:hidden;margin:0;color:#fffbeb;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;user-select:none;height:100%;touch-action:none}
@@ -61,6 +61,77 @@ h1{font:600 30px Batang,serif;letter-spacing:.12em;margin:4px auto 10px}
 #boot{background:#153644;flex-direction:column;gap:20px;font-family:serif;letter-spacing:3px}
 @media(max-width:900px),(max-height:620px){#hud{--s:.78;--edge:21px}}
 @media(max-width:600px),(max-height:440px){#hud{--s:.63;--edge:15px}#compass{width:260px;top:1%}#location{top:18%}#quest{font-size:13px}#hints{gap:7px}#toast{bottom:26%;font-size:12px}}
+#stick,#moves,#touchHelp{display:none}
+.touch body{-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.touch #hud{
+ --side:clamp(16px,5vmin,42px);--left:max(var(--side),env(safe-area-inset-left));--right:max(var(--side),env(safe-area-inset-right));
+ --bottom:max(clamp(20px,6vmin,52px),env(safe-area-inset-bottom));--top:max(14px,env(safe-area-inset-top));
+ --diameter:clamp(106px,32vmin,156px);--action:clamp(48px,14vmin,66px);--gap:clamp(9px,2.7vmin,15px);
+}
+.touch #stick{
+ display:grid;place-items:center;position:absolute;pointer-events:auto;touch-action:none;
+ left:var(--left);bottom:var(--bottom);width:var(--diameter);height:var(--diameter);border-radius:50%;
+ color:#fff4cc;border:1.5px solid #fff5cbd1;background:radial-gradient(#173b4380 38%,#0d293b96 40%,#0d293b50 68%);
+ box-shadow:0 2px 8px #08182850,inset 0 0 0 4px #17273366,inset 0 0 0 5px #f5ffdd60;
+}
+#stick>svg{position:absolute;width:94%;height:94%;opacity:.92;pointer-events:none;filter:drop-shadow(0 1px 1px #142925)}
+#thumb{
+ pointer-events:none;position:absolute;inset:0;margin:auto;display:flex;align-items:center;justify-content:center;width:44%;height:44%;border-radius:50%;border:2px solid #fff3c9;
+ background:linear-gradient(155deg,#486a6eeb,#122537ed);box-shadow:0 3px 8px #11212570,inset 0 0 0 3px #10253191,inset 0 0 0 4px #fff5c960;
+ transition:transform .13s ease-out
+}
+#thumb svg{height:57%;width:57%}
+#stick.held #thumb{transition:none;background:linear-gradient(155deg,#48b9a6,#174359);box-shadow:0 0 12px #afffe7b0,inset 0 0 0 3px #1835358c}
+.touch #hints,.touch #actions kbd,.touch #controls{display:none}
+.touch #skills{bottom:var(--bottom);right:var(--right);transform:none;display:flex;flex-direction:column;align-items:center;gap:var(--gap)}
+.touch #actions,.touch #moves{display:flex;gap:var(--gap);margin:0}
+.touch .skill{width:var(--action);height:var(--action)}
+.touch .skill svg{width:62%;height:62%}
+.touch .skill:hover:not(.on){background:#152d3de0;box-shadow:0 0 0 2px #17263580,0 3px 9px #17243566,inset 0 0 0 3px #192a33b3}
+.touch .move{height:max(44px,calc(var(--action)*.81));width:calc(var(--action)*1.42);display:flex;align-items:center;justify-content:center;gap:4px;
+ padding:0;border:1.5px solid #fff4d3eb;border-radius:32px;background:#102835bc;font-size:clamp(12px,3.25vmin,15px);font-weight:700;box-shadow:0 2px 5px #10203060,inset 0 0 0 3px #fff7be1c}
+.move svg{width:1.5em;height:1.5em}
+.touch .move.held,.touch .skill.held{background:#218178eb;box-shadow:0 0 12px #d5ffbf99}
+.touch #status{left:var(--left);top:var(--top)}
+.touch #icons{top:var(--top);right:var(--right);transform:none;gap:9px}
+.touch .round{width:44px;height:44px}
+.touch #mapBox{left:auto;bottom:auto;top:calc(var(--top) + 64px);right:var(--right);transform-origin:top right;transform:scale(.62)}
+.touch #compass{top:var(--top);width:min(35vw,345px);transform:translateX(-50%)}
+.touch #location{top:calc(var(--top) + 54px)}
+.touch #enemy{top:calc(var(--top) + 49px);font-size:12px}
+.touch #toast{bottom:calc(var(--bottom) + var(--diameter) + 12px);font-size:13px;padding:8px 24px}
+.touch #panel{touch-action:pan-y;max-height:94dvh;padding:22px 24px}
+.touch #touchHelp{display:block;color:#fffbeb;line-height:1.9;margin:14px 0;padding:12px 0;border-block:1px solid #d9dfbf42;font-size:14px}
+@media(max-width:600px){
+ .touch #compass{top:calc(var(--top) + 76px);width:min(52vw,260px)}
+ .touch #mapBox{transform:scale(.5);top:calc(var(--top) + 61px)}
+ .touch #location,.touch #enemy{top:calc(var(--top) + 128px)}
+ .touch #location strong{font-size:29px;letter-spacing:3px}
+ .touch #enemy div{width:120px}
+ .touch #toast{white-space:normal;width:90%;text-align:center}
+}
+@media(max-height:480px){
+ .touch #icons{right:calc(var(--right) + 94px)}
+ .touch #mapBox{top:calc(var(--top) + 6px);transform:scale(.5)}
+ .touch #clock{display:none}
+ .touch #compass{top:var(--top);width:min(32vw,290px)}
+ .touch #location,.touch #enemy{top:calc(var(--top) + 50px)}
+ .touch #quest{margin-top:11px}
+ .touch #toast{bottom:6%;font-size:12px;max-width:40%;white-space:normal;text-align:center}
+ .touch #panel{padding:14px 22px;width:min(550px,94%);max-height:94dvh}
+ .touch #panel h1{font-size:21px;margin:0}.touch #panel .rule{display:none}
+ .touch #panel p,.touch #touchHelp{font-size:12px;margin:6px 0;line-height:1.55}
+ .touch #touchHelp{padding:6px 0}.touch #resume{margin-top:7px}
+}
+@media(max-height:480px) and (max-width:670px){
+ .touch #mapBox{top:calc(var(--top) + 57px);transform:scale(.42)}
+ .touch #icons{right:var(--right)}
+ .touch #compass{width:224px}
+}
+@media(max-width:365px) and (orientation:portrait){
+ .touch #mapBox{transform:scale(.43)}
+ .touch #compass{width:51vw}
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute;width:0;height:0"><defs>
@@ -80,7 +151,13 @@ h1{font:600 30px Batang,serif;letter-spacing:.12em;margin:4px auto 10px}
 <div id="icons"><button class="round" id="music" title="음악 · M" aria-label="음악 전환"><svg><use id="noteUse" href="#note"/></svg></button><button class="round" id="pause" title="일시 정지 및 조작법 · Esc" aria-label="일시 정지 및 조작법"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg></button></div>
 <div id="location"><strong>바람결 초원</strong><div class="rule">✦</div></div>
 <div id="mapBox"><canvas id="map" width="320" height="320"></canvas><div id="clock"><svg><use id="weather" href="#sun"/></svg><span id="hour">09:20</span></div></div>
-<div id="skills"><div id="actions">
+<div id="stick" role="group" aria-label="이동 스틱">
+<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M44 15 50 8 56 15 50 13ZM44 85 50 92 56 85 50 87ZM15 44 8 50 15 56 13 50ZM85 44 92 50 85 56 87 50Z"/></svg>
+<div id="thumb"><svg viewBox="0 0 32 36"><use href="#rune"/></svg></div></div>
+<div id="skills"><div id="moves">
+<button class="move" id="ShiftLeft"><svg viewBox="0 0 24 24"><path d="M1 5H8L14 12 8 19H1L8 12ZM11 5H17L23 12 17 19H11L17 12Z"/></svg>대시</button>
+<button class="move" id="Space"><svg viewBox="0 0 24 24"><path d="M2 12 12 2 22 12H15V19H9V12ZM5 21H19V23H5Z"/></svg>점프</button>
+</div><div id="actions">
 <button class="skill" id="KeyA" title="연속 베기 · 길게 누르기"><svg viewBox="0 0 48 48"><path d="M14 28L35 6 46 2 42 13 20 34ZM8 21L27 40 22 42 6 26ZM6 37L12 31 17 36 11 42ZM2 41L6 38 11 43 8 47Z"/><path stroke="#354450" stroke-width="1.4" d="M17 31L42 6"/></svg><kbd>A</kbd></button>
 <button class="skill" id="KeyS" title="활 · 길게 눌러 조준 후 놓기"><svg viewBox="0 0 48 48"><path stroke="currentColor" fill="none" stroke-width="1.3" d="M5 6L42 43M5 43L39 9"/><path d="M2 4Q21 4 31 16L37 23Q44 33 44 46L40 40Q38 28 30 22L24 16Q16 9 7 8ZM31 8L45 3 40 17ZM4 36L13 32 16 35 12 43 3 45Z"/></svg><kbd>S</kbd></button>
 <button class="skill" id="KeyD" title="별빛 마법"><svg viewBox="0 0 48 48"><path d="M23 2Q25 21 40 24Q25 27 23 46Q21 27 6 24Q21 21 23 2M39 1L41 7 47 9 41 11 39 17 37 11 31 9 37 7M8 30L10 35 15 37 10 39 8 44 6 39 1 37 6 35"/><path stroke="currentColor" stroke-width="1.6" fill="none" d="M8 28Q4 16 17 10M30 39Q42 34 39 21M16 16L30 32M15 32L31 16"/></svg><kbd>D</kbd></button>
@@ -89,6 +166,7 @@ h1{font:600 30px Batang,serif;letter-spacing:.12em;margin:4px auto 10px}
 </div>
 <div id="modal" hidden><div id="panel"><h1 id="title">바람의 유산</h1><div class="rule">✦</div><p id="story"></p>
 <div id="controls"><span><kbd>← ↑ ↓ →</kbd></span>이동<span><kbd>Space</kbd> <kbd>Shift</kbd></span>점프 · 대시<span><kbd>A</kbd></span>검 베기 · 길게 눌러 연속 공격<span><kbd>S</kbd></span>활 당기기 · 놓아서 발사<span><kbd>D</kbd></span>별빛 마법 · 주변까지 피해<span><kbd>Q</kbd> <kbd>E</kbd></span>시점 회전 · 마우스 드래그<span><kbd>R</kbd> <kbd>휠</kbd></span>시점 정렬 · 확대 / 축소<span><kbd>M</kbd> <kbd>Esc</kbd></span>음악 · 일시 정지</div>
+<div id="touchHelp">왼쪽 스틱으로 이동하고 화면을 밀어 시점을 돌리세요.<br>두 손가락으로 화면을 벌리거나 오므려 거리를 조절하세요.<br>검을 길게 누르면 연속 공격하고, 활은 손을 떼면 발사합니다.</div>
 <div id="opts"><button id="quality">화질 · 울트라</button><button id="sound">음악 · 켜짐</button></div><button id="resume">계속하기</button></div></div>
 <div id="boot"><h1>바람의 유산</h1><div class="rule">✦</div><div id="loading">초원을 불러오는 중…</div></div>
 <!--
@@ -909,8 +987,24 @@ function projectiles(){
 }
 
 // Input and combat
+const stick=$('stick'),thumb=$('thumb'),panelRoot=document.documentElement;
+const touchScreen=matchMedia('(pointer: coarse), (any-pointer: coarse) and (hover: none)');
+function showTouch(){panelRoot.classList.add('touch')}
+if(touchScreen.matches||(navigator.maxTouchPoints>0&&matchMedia('(hover: none)').matches))showTouch();
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')showTouch()},{capture:true,passive:true});
+// Some touch browsers allow audio only once a finger is lifted.
+addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&!paused&&audio?.state==='suspended')unlock()},{capture:true,passive:true});
+const pad={id:null,x:0,y:0},buttons=new Map(),look=new Map();
+function resetStick(){
+ pad.id=null;pad.x=pad.y=0;thumb.style.transform='';stick.classList.remove('held')
+}
+function clearInput(){
+ keys.clear();tap.clear();look.clear();resetStick();
+ for(let code of buttons.keys())$(code).classList.remove('held');
+ buttons.clear();if(act==='bow'){act='';charge=0}
+}
 function togglePause(on){
- paused=on;keys.clear();tap.clear();$('modal').hidden=!on;
+ paused=on;clearInput();$('modal').hidden=!on;
  if(on){
  $('title').textContent=dead?'바람이 잦아들었다':'바람의 유산';
  $('story').innerText=dead?'마지막으로 밝힌 성소에서 다시 일어납니다.':collected===5?'다섯 성소가 깨어났습니다.\n이제 대시를 자유롭게 사용할 수 있습니다.':'황금빛 표식을 따라 다섯 성소를 밝혀 주세요.\n성소에 닿거나 정령을 쓰러뜨리면 체력이 회복됩니다.';
@@ -922,11 +1016,15 @@ function togglePause(on){
  unlock();last=performance.now()
  }
 }
+function beginPlay(){
+ if(!begun)locationT=1.2;
+ begun=true;unlock()
+}
 function press(code){
  if(code==='Escape'||code==='KeyP'){togglePause(!paused);return}
  if(code==='KeyM'){toggleMusic();return}
  if(paused){if(code==='Enter'||code==='Space')togglePause(false);return}
- if(!begun)locationT=1.2;begun=true;unlock();keys.add(code);tap.add(code)
+ beginPlay();keys.add(code);tap.add(code)
 }
 addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
@@ -935,7 +1033,10 @@ addEventListener('keydown',e=>{
  }
 });
 addEventListener('keyup',e=>keys.delete(e.code));
-addEventListener('blur',()=>{keys.clear();tap.clear();drag=null;if(begun&&!paused)togglePause(true)});
+function interruptPlay(){if(begun&&!paused)togglePause(true);else clearInput()}
+addEventListener('blur',interruptPlay);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)interruptPlay()});
+addEventListener('resize',()=>{if(pad.id!==null||buttons.size||look.size)clearInput()});
 $('pause').onclick=()=>{unlock();togglePause(true)};$('resume').onclick=()=>togglePause(false);
 $('music').onclick=$('sound').onclick=toggleMusic;
 $('quality').onclick=()=>{
@@ -943,18 +1044,59 @@ $('quality').onclick=()=>{
  sun.shadow.mapSize.setScalar([512,1024,2048][quality]);sun.shadow.map?.dispose();sun.shadow.map=null;
  resize();fieldX=grassX=1e5;for(let patch of patches.values())if(patch){patch.geometry.dispose();scene.remove(patch)}patches.clear()
 };
-for(let b of document.querySelectorAll('.skill')){
- b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);press(b.id)};
- b.onpointerup=b.onpointercancel=()=>keys.delete(b.id)
+// Keep each touch with the control where it started, even outside its bounds.
+function onRelease(el,fn){el.onpointerup=el.onpointercancel=el.onlostpointercapture=fn}
+function steer(e){
+ if(e.pointerId!==pad.id)return;
+ const rect=stick.getBoundingClientRect(),radius=rect.width*.32;
+ const x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
+ const d=hypot(x,y),len=min(d,radius),unit=1/max(1,d);
+ const amount=clamp((d/radius-.13)/.87);
+ pad.x=x*unit*amount;pad.y=-y*unit*amount;
+ thumb.style.transform='translate('+x*unit*len+'px,'+y*unit*len+'px)'
 }
-let drag=null;
-$('view').onpointerdown=e=>{unlock();drag=[e.clientX,e.clientY];$('view').setPointerCapture(e.pointerId)};
-$('view').onpointermove=e=>{
- if(!drag||paused)return;yaw-=(e.clientX-drag[0])*.005;pitch=clamp(pitch-(e.clientY-drag[1])*.003,-.16,.84);drag=[e.clientX,e.clientY]
+stick.onpointerdown=e=>{
+ if(paused||pad.id!==null)return;
+ e.preventDefault();stick.setPointerCapture(e.pointerId);pad.id=e.pointerId;
+ stick.classList.add('held');beginPlay();steer(e)
 };
-$('view').onpointerup=$('view').onpointercancel=()=>drag=null;
-$('view').onwheel=e=>{zoom=clamp(zoom+e.deltaY*.001,.6,1.84)};
-const down=k=>keys.has(k)||tap.has(k);
+stick.onpointermove=steer;
+onRelease(stick,e=>{if(e.pointerId===pad.id)resetStick()});
+for(let b of document.querySelectorAll('.skill,.move')){
+ b.onpointerdown=e=>{
+ if(paused||buttons.has(b.id))return;
+ e.preventDefault();b.setPointerCapture(e.pointerId);buttons.set(b.id,e.pointerId);
+ b.classList.add('held');beginPlay();tap.add(b.id)
+ };
+ onRelease(b,e=>{
+ if(buttons.get(b.id)!==e.pointerId)return;
+ buttons.delete(b.id);b.classList.remove('held');
+ if(e.type!=='pointerup'){
+ tap.delete(b.id);if(b.id==='KeyS'&&act==='bow'){act='';charge=0}
+ }
+ })
+}
+const view=$('view');
+view.onpointerdown=e=>{
+ if(paused||look.size>=2)return;
+ unlock();view.setPointerCapture(e.pointerId);look.set(e.pointerId,{x:e.clientX,y:e.clientY})
+};
+view.onpointermove=e=>{
+ const point=look.get(e.pointerId);
+ if(!point||paused)return;
+ if(look.size===2){
+ const [a,b]=look.values(),other=point===a?b:a;
+ const before=hypot(point.x-other.x,point.y-other.y),after=hypot(e.clientX-other.x,e.clientY-other.y);
+ if(before>8&&after>8)zoom=clamp(zoom*before/after,.6,1.84)
+ }else{
+ yaw-=(e.clientX-point.x)*.005;pitch=clamp(pitch-(e.clientY-point.y)*.003,-.16,.84)
+ }
+ point.x=e.clientX;point.y=e.clientY
+};
+onRelease(view,e=>look.delete(e.pointerId));
+view.onwheel=e=>{zoom=clamp(zoom+e.deltaY*.001,.6,1.84)};
+for(let el of [view,stick,$('skills')])el.oncontextmenu=e=>e.preventDefault();
+const held=k=>keys.has(k)||buttons.has(k),down=k=>held(k)||tap.has(k);
 function cut(){
  combo=comboWindow>0?(combo+1)%3:0;comboWindow=.96;
  let e=target(4.8,1.86);if(e)face=toward(p,e.o.position);
@@ -964,12 +1106,13 @@ function cut(){
 }
 function player(){
  let a=Number(down('ArrowRight'))-Number(down('ArrowLeft')),b=Number(down('ArrowUp'))-Number(down('ArrowDown'));
+ if(!a&&!b){a=pad.x;b=pad.y}
  yaw+=(Number(down('KeyE'))-Number(down('KeyQ')))*dt*2.1;
  if(tap.has('KeyR')){yaw=face;pitch=.026;zoom=1}
- let direction=yaw+atan2(a,b),moving=a||b;
+ let direction=yaw+atan2(a,b),moving=min(1,hypot(a,b));
  if(moving&&dash<=0&&act!=='cut'&&act!=='magic')face+=angle(direction-face)*min(1,dt*18);
  else if(act==='bow'&&!moving)face+=angle(yaw-face)*min(1,dt*12);
- speed=mix(speed,moving?1:0,min(1,dt*13));step+=dt*speed*12;landDip=max(0,landDip-dt*5.6);
+ speed=mix(speed,moving,min(1,dt*13));step+=dt*speed*12;landDip=max(0,landDip-dt*5.6);
  iframes=max(0,iframes-dt);magCD-=dt;dashCD-=dt;comboWindow-=dt;
  if(dashCD<.37)stamina=min(100,stamina+dt*18);
  if(tap.has('Space')&&grounded){
@@ -985,7 +1128,7 @@ function player(){
  else if(down('KeyA'))cut()
  }
  let dx=0,dz=0;
- if(moving&&dash<=0){let dist=dt*(p.y<0?4.1:7.5)*(act==='bow'?.43:act?.46:1);dx=sin(direction)*dist;dz=-cos(direction)*dist}
+ if(moving&&dash<=0){let dist=dt*moving*(p.y<0?4.1:7.5)*(act==='bow'?.43:act?.46:1);dx=sin(direction)*dist;dz=-cos(direction)*dist}
  if(dash>0){
  let move=min(dash,dt)*24;dx=sin(face)*move;dz=-cos(face)*move;dash-=dt;
  for(let i=0;i<8;i++)spark(p.clone().add(V(rand()-.5,rand()*1.8,rand()-.5)),i%2?0x8efffa:0xffffde,forward().multiplyScalar(-9),.065,.33,0);
@@ -1005,7 +1148,7 @@ function player(){
  }else if(act==='bow'){
  charge=min(1,elapsed/.91);let point=p.clone().add(V(0,1.44,0)).addScaledVector(forward(),.77);
  if(charge>.78)spark(point,0xffdc55,V(rand()-.5,.56,rand()-.5),.05,.3,1);
- if(!keys.has('KeyS')&&elapsed>.112){launch(false);act='recover';elapsed=0}
+ if(!held('KeyS')&&elapsed>.112){launch(false);act='recover';elapsed=0}
  }else if(act==='recover'&&elapsed>.188)act='';
  else if(act==='magic'){
  if(!hasHit&&elapsed>.15){launch(true);hasHit=true;shake=.064}
@@ -1058,15 +1201,16 @@ function radar(){
  for(let e of enemies)if(!e.dead&&e.o.visible&&e.o.position.distanceTo(p)<55){mc.beginPath();mc.arc((e.o.position.x-p.x)*scale,(e.o.position.z-p.z)*scale,4.8,0,TAU);mc.fillStyle='#fc6541';mc.fill();mc.strokeStyle='#592932';mc.lineWidth=2;mc.stroke()}
  mc.rotate(face);mc.beginPath();mc.moveTo(0,-21);mc.lineTo(14,15);mc.lineTo(0,9);mc.lineTo(-14,15);mc.closePath();mc.lineWidth=4;mc.strokeStyle='#333729';mc.stroke();mc.fillStyle='#fff1a4';mc.fill();mc.restore();
  cc.clearRect(0,0,800,150);cc.save();cc.translate(400,0);cc.textAlign='center';cc.textBaseline='middle';
+ let compact=panelRoot.classList.contains('touch');
  let grad=cc.createLinearGradient(-395,0,395,0);grad.addColorStop(0,'#fffcdf00');grad.addColorStop(.38,'#fffbea');grad.addColorStop(.62,'#fffbea');grad.addColorStop(1,'#fffcdf00');cc.fillStyle=grad;cc.fillRect(-398,54,796,2);
  for(let i=0;i<64;i++){
  let x=angle(i*TAU/64-yaw)*284;if(abs(x)>397)continue;
- if(i%16===0){cc.font='bold 31px Georgia';cc.fillText('NESW'[i/16],x,22)}else cc.fillRect(x,54-i%4*2,2,i%4?8:17)
+ if(i%16===0){cc.font=compact?'bold 39px Georgia':'bold 31px Georgia';cc.fillText('NESW'[i/16],x,22)}else cc.fillRect(x,54-i%4*2,2,i%4?8:17)
  }
  cc.beginPath();cc.moveTo(-8,41);cc.lineTo(8,41);cc.lineTo(0,53);cc.fill();
  if(closest){
  let x=clamp(angle(toward(p,closest)-yaw)*284,-365,365);
- diamond(cc,x,55,13,'#ffc945');cc.fillStyle='#fffbed';cc.font='bold 25px Arial';cc.fillText(round(best)+' m',x,102)
+ diamond(cc,x,55,compact?17:13,'#ffc945');cc.fillStyle='#fffbed';cc.font=compact?'bold 38px Arial':'bold 25px Arial';cc.fillText(round(best)+' m',compact?clamp(x,-336,336):x,compact?113:102)
  }
  cc.restore();
 }
